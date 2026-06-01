@@ -29,6 +29,7 @@ The default run uses deterministic local agents:
 - Planner Agent: decomposes the maintainer mission into a task graph
 - Onboarding Agent: checks contributor-facing docs and project norms
 - Triage Agent: looks for templates and triage workflow signals
+- Workload Agent: analyzes issue and pull request queues from JSON or GitHub
 - Release Agent: checks release hygiene and recent git history
 - Security Agent: checks reporting paths, dependency update config, and risky files
 - Codex Readiness Agent: identifies safe places where Codex or API credits could help
@@ -66,6 +67,22 @@ Run the built-in evaluation fixtures:
 maintainer-agent-forge eval examples/fixtures
 ```
 
+Analyze a maintainer workload from a GitHub-style JSON export:
+
+```bash
+maintainer-agent-forge run . \
+  --mission "triage maintainer queue" \
+  --workload-json examples/workloads/oss-queue.json
+```
+
+Fetch open issues and pull requests directly:
+
+```bash
+maintainer-agent-forge run . \
+  --mission "triage maintainer queue" \
+  --github-repo owner/repo
+```
+
 Generate an approval-gated proposal pack:
 
 ```bash
@@ -76,6 +93,9 @@ maintainer-agent-forge propose . \
 
 The proposal pack writes reviewable draft files, new-file diffs, and an action
 manifest outside the target repository. It does not apply changes.
+
+Proposal packs can also include draft maintainer comments and label plans for
+issue/PR workload items.
 
 ## Example Output
 
@@ -90,8 +110,9 @@ Mission: prepare a release and identify safe Codex automation
 2. Onboarding Agent
 3. Triage Agent
 4. Release Agent
-5. Security Agent
-6. Codex Readiness Agent
+5. Workload Agent
+6. Security Agent
+7. Codex Readiness Agent
 
 ## Proposed Actions
 
@@ -123,6 +144,7 @@ checkbook.
 ## Advanced Workflows
 
 - [Proposal packs](docs/PROPOSAL_PACKS.md): turn approval-gated actions into draft files and diffs.
+- [GitHub workloads](docs/GITHUB_WORKLOADS.md): analyze issue and pull request queues.
 - [Model providers](docs/MODEL_PROVIDERS.md): optional OpenAI-compatible provider interface for future model-backed agents.
 - [Agent protocol](docs/AGENT_PROTOCOL.md): the contract specialist agents implement.
 - [Architecture](docs/ARCHITECTURE.md): tool, agent, policy, and reporting layers.
@@ -144,6 +166,7 @@ Planned next steps:
 
 - GitHub issue and pull request ingestion
 - approval-gated patch application after human review
+- richer workload prioritization and draft response generation
 - richer eval suite for maintainer workflows
 - SARIF and GitHub Checks output
 

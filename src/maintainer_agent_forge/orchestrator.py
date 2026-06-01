@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .agents import CodexReadinessAgent, OnboardingAgent, PlannerAgent, ReleaseAgent, SecurityAgent, TriageAgent
+from .agents import CodexReadinessAgent, OnboardingAgent, PlannerAgent, ReleaseAgent, SecurityAgent, TriageAgent, WorkloadAgent
 from .memory import JsonlRunJournal
 from .models import AgentRun, GovernedAction, RunContext, utc_now
 from .policy import GuardrailPolicy
@@ -19,16 +19,17 @@ class MaintainerAgentForge:
             PlannerAgent(),
             OnboardingAgent(),
             TriageAgent(),
+            WorkloadAgent(),
             ReleaseAgent(),
             SecurityAgent(),
             CodexReadinessAgent(),
         ]
         self.policy = policy or GuardrailPolicy()
 
-    def run(self, root: str | Path, mission: str, journal_path: str | Path | None = None) -> AgentRun:
+    def run(self, root: str | Path, mission: str, journal_path: str | Path | None = None, workload=None) -> AgentRun:
         tools = RepositoryTools(root)
         generated_at = utc_now()
-        context = RunContext(root=tools.root, mission=mission, tools=tools, policy=self.policy, generated_at=generated_at)
+        context = RunContext(root=tools.root, mission=mission, tools=tools, policy=self.policy, workload=workload, generated_at=generated_at)
         results = []
         journal = JsonlRunJournal(journal_path) if journal_path else None
         for agent in self.agents:

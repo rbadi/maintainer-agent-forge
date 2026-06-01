@@ -34,8 +34,6 @@ class ProposalPackBuilder:
         for governed in run.governed_actions:
             if governed.decision.status != "requires_approval":
                 continue
-            if governed.action.action_type != "create_file":
-                continue
             files.extend(files_for_action(governed))
 
         if not files:
@@ -70,6 +68,12 @@ class ProposalPackBuilder:
 def files_for_action(governed: GovernedAction) -> list[ProposedFile]:
     action = governed.action
     target = normalize_target(action.target)
+    if action.action_type == "comment":
+        return [file(f"workload/comments/{slugify(target)}.md", comment_template(action.title, action.detail, action.target), action.title, action.detail)]
+    if action.action_type == "label":
+        return [file(f"workload/labels/{slugify(target)}.md", label_template(action.title, action.detail, action.target), action.title, action.detail)]
+    if action.action_type != "create_file":
+        return [file(f"actions/{slugify(action.title)}.md", generic_template(action.title, action.detail), action.title, action.detail)]
     if target == "SECURITY.md":
         return [file("SECURITY.md", security_template(), action.title, action.detail)]
     if target == "CONTRIBUTING.md":
@@ -359,4 +363,41 @@ Project: {run.project_name}
 Mission: {run.mission}
 
 No approval-gated file drafts were generated. Review the run report for read-only recommendations and future automation opportunities.
+"""
+
+
+def comment_template(title: str, detail: str, target: str) -> str:
+    return f"""# Draft Maintainer Comment
+
+Target: {target}
+Action: {title}
+
+## Intent
+
+{detail}
+
+## Draft
+
+Thanks for the report. I am reviewing this as part of the maintainer queue.
+
+Next steps:
+
+- confirm the current behavior and expected behavior
+- check whether this affects a released version
+- identify an owner or label for follow-up
+- share an update when there is a clear path forward
+
+Please adjust this draft before posting it.
+"""
+
+
+def label_template(title: str, detail: str, target: str) -> str:
+    return f"""# Draft Label Plan
+
+Target: {target}
+Action: {title}
+
+{detail}
+
+Review the issue or pull request before applying labels.
 """

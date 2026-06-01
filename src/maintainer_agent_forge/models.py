@@ -57,6 +57,34 @@ class GovernedAction:
     decision: PolicyDecision
 
 
+@dataclass(frozen=True)
+class WorkItem:
+    number: int
+    title: str
+    url: str
+    kind: Literal["issue", "pull_request"]
+    author: str = "unknown"
+    labels: tuple[str, ...] = ()
+    updated_at: str = ""
+    comments: int = 0
+    assignee_count: int = 0
+    draft: bool = False
+
+
+@dataclass(frozen=True)
+class WorkloadSnapshot:
+    source: str
+    items: tuple[WorkItem, ...] = ()
+
+    @property
+    def issue_count(self) -> int:
+        return sum(1 for item in self.items if item.kind == "issue")
+
+    @property
+    def pull_request_count(self) -> int:
+        return sum(1 for item in self.items if item.kind == "pull_request")
+
+
 @dataclass
 class AgentResult:
     agent_name: str
@@ -72,6 +100,7 @@ class RunContext:
     mission: str
     tools: object
     policy: object
+    workload: WorkloadSnapshot | None = None
     generated_at: datetime = field(default_factory=utc_now)
 
 

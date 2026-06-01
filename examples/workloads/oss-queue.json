@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "number": 42,
+      "title": "Security regression in release archive verification",
+      "html_url": "https://github.com/example/project/issues/42",
+      "user": { "login": "reporter" },
+      "labels": [{ "name": "security" }, { "name": "regression" }],
+      "updated_at": "2026-05-31T12:00:00Z",
+      "comments": 4,
+      "assignees": []
+    },
+    {
+      "number": 43,
+      "title": "Docs do not explain local test setup",
+      "html_url": "https://github.com/example/project/issues/43",
+      "user": { "login": "new-contributor" },
+      "labels": [{ "name": "documentation" }],
+      "updated_at": "2026-05-30T09:00:00Z",
+      "comments": 3,
+      "assignees": []
+    },
+    {
+      "number": 44,
+      "title": "Add retry handling to release publisher",
+      "html_url": "https://github.com/example/project/pull/44",
+      "user": { "login": "contributor" },
+      "labels": [{ "name": "ready for review" }],
+      "pull_request": { "url": "https://api.github.com/repos/example/project/pulls/44" },
+      "updated_at": "2026-05-29T18:00:00Z",
+      "comments": 0,
+      "assignees": []
+    }
+  ]
+}

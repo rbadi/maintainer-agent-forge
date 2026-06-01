@@ -45,4 +45,6 @@ def likely_fixture_or_scanner_hit(hit: tuple[str, str]) -> bool:
         return True
     if path.endswith("providers.py") and ("self.api_key = api_key" in line or "OPENAI_API_KEY" in line):
         return True
+    if path.endswith("workload.py") and ("GITHUB_TOKEN" in line or "GH_TOKEN" in line):
+        return True
     return False

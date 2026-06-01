@@ -16,6 +16,7 @@ creates:
 - `actions.json`: a structured manifest of proposed files
 - `files/`: draft files arranged in their target paths
 - `patches/`: new-file diffs for maintainers who prefer patch review
+- `files/workload/`: draft comments and label plans when workload data is provided
 
 The command does not modify the target repository. It only writes to the
 explicit output directory.

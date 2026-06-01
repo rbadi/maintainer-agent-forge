@@ -2,7 +2,7 @@
 
 Maintainer Agent Forge has four layers:
 
-1. Repository tools
+1. Repository and workload tools
 2. Specialist agents
 3. Policy decisions
 4. Reporting, proposal packs, and run journals
@@ -18,6 +18,12 @@ Tools are intentionally read-only:
 
 Tool output is represented as observations. Agents cite observations when they
 create findings.
+
+## Workload Ingestion
+
+The workload loader accepts GitHub-style JSON exports or fetches open issues and
+pull requests from the GitHub API. The Workload Agent turns that queue into
+triage findings, draft maintainer replies, and label plans.
 
 ## Specialist Agents
 
@@ -50,7 +56,8 @@ reviewable and useful for future evaluation.
 
 Proposal packs consume the governed action list. Actions marked
 `requires_approval` and shaped like file creation proposals can be converted into
-draft files and diffs under a separate output directory.
+draft files, workload comment drafts, label plans, and diffs under a separate
+output directory.
 
 This gives maintainers a concrete artifact to review without letting an agent
 modify the repository directly.

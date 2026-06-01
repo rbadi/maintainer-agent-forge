@@ -7,6 +7,7 @@ from .planner import PlannerAgent
 from .release import ReleaseAgent
 from .security import SecurityAgent
 from .triage import TriageAgent
+from .workload import WorkloadAgent
 
 __all__ = [
     "Agent",
@@ -16,4 +17,5 @@ __all__ = [
     "ReleaseAgent",
     "SecurityAgent",
     "TriageAgent",
+    "WorkloadAgent",
 ]
