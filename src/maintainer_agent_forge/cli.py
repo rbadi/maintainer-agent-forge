@@ -7,6 +7,7 @@ import sys
 
 from .evals.scenarios import evaluate_fixtures, render_eval_results
 from .orchestrator import MaintainerAgentForge
+from .proposals import ProposalPackBuilder
 from .reporting import render_json, render_markdown
 
 
@@ -21,6 +22,12 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     run_parser.add_argument("--json-output", help="Write JSON report to this path.")
     run_parser.add_argument("--journal", help="Append a JSONL run journal to this path.")
 
+    propose_parser = subcommands.add_parser("propose", help="Generate an approval-gated proposal pack.")
+    propose_parser.add_argument("path", nargs="?", default=".", help="Repository path.")
+    propose_parser.add_argument("--mission", default="improve maintainer workflow", help="Maintainer mission for this run.")
+    propose_parser.add_argument("--output-dir", default="proposal-pack", help="Directory for generated draft files and diffs.")
+    propose_parser.add_argument("--journal", help="Append a JSONL run journal to this path.")
+
     eval_parser = subcommands.add_parser("eval", help="Run built-in fixture evaluations.")
     eval_parser.add_argument("fixtures", nargs="?", default="examples/fixtures", help="Fixture directory.")
     return parser.parse_args(argv)
@@ -34,6 +41,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if all(result.passed for result in results) else 1
 
     forge = MaintainerAgentForge()
+    if args.command == "propose":
+        run = forge.run(args.path, args.mission, journal_path=args.journal)
+        builder = ProposalPackBuilder()
+        pack = builder.build(run)
+        builder.write(pack, args.output_dir)
+        print(f"Wrote proposal pack with {len(pack.files)} files to {args.output_dir}")
+        return 0
+
     run = forge.run(args.path, args.mission, journal_path=args.journal)
     markdown = render_markdown(run)
     if args.output:

@@ -5,7 +5,7 @@ Maintainer Agent Forge has four layers:
 1. Repository tools
 2. Specialist agents
 3. Policy decisions
-4. Reporting and run journals
+4. Reporting, proposal packs, and run journals
 
 ## Repository Tools
 
@@ -45,3 +45,12 @@ The default CLI never applies proposed actions.
 
 Every agent result can be persisted as JSONL. This makes agent behavior
 reviewable and useful for future evaluation.
+
+## Proposal Packs
+
+Proposal packs consume the governed action list. Actions marked
+`requires_approval` and shaped like file creation proposals can be converted into
+draft files and diffs under a separate output directory.
+
+This gives maintainers a concrete artifact to review without letting an agent
+modify the repository directly.

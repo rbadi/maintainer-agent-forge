@@ -66,6 +66,17 @@ Run the built-in evaluation fixtures:
 maintainer-agent-forge eval examples/fixtures
 ```
 
+Generate an approval-gated proposal pack:
+
+```bash
+maintainer-agent-forge propose . \
+  --mission "prepare this repo for safer maintainer automation" \
+  --output-dir proposal-pack
+```
+
+The proposal pack writes reviewable draft files, new-file diffs, and an action
+manifest outside the target repository. It does not apply changes.
+
 ## Example Output
 
 ```markdown
@@ -104,9 +115,17 @@ Maintainer Agent Forge is read-only by default:
 - every proposed action receives a policy decision
 - generated reports include evidence for each finding
 - run journals can be saved as JSONL for later review
+- proposal packs write outside the target repository for human review
 
 This makes it useful for agent experiments without handing the agent a blank
 checkbook.
+
+## Advanced Workflows
+
+- [Proposal packs](docs/PROPOSAL_PACKS.md): turn approval-gated actions into draft files and diffs.
+- [Model providers](docs/MODEL_PROVIDERS.md): optional OpenAI-compatible provider interface for future model-backed agents.
+- [Agent protocol](docs/AGENT_PROTOCOL.md): the contract specialist agents implement.
+- [Architecture](docs/ARCHITECTURE.md): tool, agent, policy, and reporting layers.
 
 ## Development
 
@@ -123,9 +142,8 @@ wrapper.
 
 Planned next steps:
 
-- optional OpenAI-compatible model provider adapter
 - GitHub issue and pull request ingestion
-- approval-gated patch generation
+- approval-gated patch application after human review
 - richer eval suite for maintainer workflows
 - SARIF and GitHub Checks output
 

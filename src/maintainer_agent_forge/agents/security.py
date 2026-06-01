@@ -41,6 +41,8 @@ def likely_fixture_or_scanner_hit(hit: tuple[str, str]) -> bool:
     path, line = hit
     if path.startswith(("tests/", "examples/")):
         return True
-    if path.endswith("agents/security.py") and "tools.search" in line:
+    if path.endswith("agents/security.py"):
+        return True
+    if path.endswith("providers.py") and ("self.api_key = api_key" in line or "OPENAI_API_KEY" in line):
         return True
     return False

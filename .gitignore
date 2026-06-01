@@ -9,3 +9,5 @@ build/
 RUN.md
 run.json
 *.jsonl
+proposal-pack/
+proposal-packs/
