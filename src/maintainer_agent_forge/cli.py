@@ -1,0 +1,51 @@
+"""Command-line interface."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+
+from .evals.scenarios import evaluate_fixtures, render_eval_results
+from .orchestrator import MaintainerAgentForge
+from .reporting import render_json, render_markdown
+
+
+def parse_args(argv: list[str]) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Run local maintainer agents over an OSS repository.")
+    subcommands = parser.add_subparsers(dest="command", required=True)
+
+    run_parser = subcommands.add_parser("run", help="Run maintainer agents.")
+    run_parser.add_argument("path", nargs="?", default=".", help="Repository path.")
+    run_parser.add_argument("--mission", default="improve maintainer workflow", help="Maintainer mission for this run.")
+    run_parser.add_argument("--output", help="Write Markdown report to this path.")
+    run_parser.add_argument("--json-output", help="Write JSON report to this path.")
+    run_parser.add_argument("--journal", help="Append a JSONL run journal to this path.")
+
+    eval_parser = subcommands.add_parser("eval", help="Run built-in fixture evaluations.")
+    eval_parser.add_argument("fixtures", nargs="?", default="examples/fixtures", help="Fixture directory.")
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv or sys.argv[1:])
+    if args.command == "eval":
+        results = evaluate_fixtures(args.fixtures)
+        print(render_eval_results(results), end="")
+        return 0 if all(result.passed for result in results) else 1
+
+    forge = MaintainerAgentForge()
+    run = forge.run(args.path, args.mission, journal_path=args.journal)
+    markdown = render_markdown(run)
+    if args.output:
+        with open(args.output, "w", encoding="utf-8") as handle:
+            handle.write(markdown)
+    else:
+        print(markdown, end="")
+    if args.json_output:
+        with open(args.json_output, "w", encoding="utf-8") as handle:
+            handle.write(render_json(run))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
